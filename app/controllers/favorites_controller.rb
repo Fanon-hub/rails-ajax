@@ -1,13 +1,26 @@
 class FavoritesController < ApplicationController
+  before_action :set_blog
 
   def create
-    current_user.favorites.create(blog_id: params[:blog_id])
-    redirect_to blogs_path
+    @favorite = @blog.favorites.create(user: current_user)
+    respond_to do |format|
+      format.html { redirect_to blogs_path }
+      format.js
+    end
   end
 
   def destroy
-    current_user.favorites.find_by(id: params[:id]).destroy
-    redirect_to blogs_path
+    @favorite = @blog.favorites.find_by(user: current_user)
+    @favorite.destroy if @favorite
+    respond_to do |format|
+      format.html { redirect_to blogs_path }
+      format.js
+    end
   end
 
+  private
+
+  def set_blog
+    @blog = Blog.find(params[:blog_id])
+  end
 end

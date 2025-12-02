@@ -1,10 +1,26 @@
-<% if Favorite.find_by(user_id: current_user.id, blog_id: blog.id) %>
-  <%= link_to favorite_path(id: current_user.favorites.find_by(blog_id: blog.id)), method: :delete, class: "favorite-link delete-#{blog.id}" do %>
-    <i class="material-icons">star</i>
-  <% end %>
-<% else %>
-  <%= link_to favorites_path(blog_id: blog.id), method: :post, class: "favorite-link post-#{blog.id}" do %>
-    <i class="material-icons">star_border</i>
+<!-- filepath: /home/dell/rails_ajax_task/app/views/blogs/_favorite.html.erb -->
+<% if user_signed_in? %>
+  <% if Favorite.find_by(user_id: current_user.id, blog_id: blog.id) %>
+    <%= link_to favorite_path(id: current_user.favorites.find_by(blog_id: blog.id)),
+                method: :delete,
+                remote: true,
+                class: "favorite-link delete-#{blog.id}" do %>
+      <i class="material-icons">star</i>
     <% end %>
+  <% else %>
+    <%= link_to favorites_path(blog_id: blog.id),
+                method: :post,
+                remote: true,
+                class: "favorite-link post-#{blog.id}" do %>
+      <i class="material-icons">star_border</i>
+    <% end %>
+  <% end %>
+
+  <span class="favorite-count" data-blog-id="<%= blog.id %>">
+    <%= blog.favorites.count %>
+  </span>
+
+<% else %>
+  <i class="material-icons">star_border</i>
+  <span class="favorite-count"><%= blog.favorites.count %></span>
 <% end %>
-<%= blog.favorites.length %>

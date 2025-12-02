@@ -1,0 +1,13 @@
+// Change icon to empty star + update count
+var link = document.querySelector('.delete-<%= @blog.id %>');
+if (link) {
+  link.classList.remove('delete-<%= @blog.id %>');
+  link.classList.add('post-<%= @blog.id %>');
+  link.querySelector('i').textContent = 'star_border';
+  link.setAttribute('data-method', 'post');
+  link.setAttribute('href', '<%= favorites_path(blog_id: @blog.id) %>');
+}
+
+// Update count
+var countSpan = document.querySelector('.favorite-count[data-blog-id="<%= @blog.id %>"]');
+countSpan.textContent = <%= @blog.favorites.count %>;
